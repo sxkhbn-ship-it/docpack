@@ -1,0 +1,12 @@
+{
+  "path": "C:\\dev\\docpack\\assets\\sample_dirty.pdf",
+  "relative_path": "sample_dirty.pdf",
+  "file_type": "pdf",
+  "markdown": "Q3 2024 Business Review / 第三季度业务回顾\nThis quarter the sales team achieved outstanding growth across the Asia-Pacific region,\ndriven by the new enterprise packaging pipeline and improved retention metrics.\n本季度销售团队在亚太地区取得了突破性增长，主要得益于新的企业级包装产品线以及客户留存率的显著提升。\nKey highlights include a 27% increase in ARR and a reduction of support ticket volume by 18% after deploying the offline document cleaner to partner operations.\n\nRegional Performance / 区域业绩\nNorth America remained the largest contributor while Greater China delivered the fastest relative expansion this fiscal period.\n北美继续贡献最大份额，大中华区实现了最快的相对扩张。合作伙伴启用包已本地化为简体中文与日语版本。\nOperational notes: partner enablement kits were localized into zh-CN and ja-JP, reducing onboarding time for new distributors.\n\nShipment & Revenue Table / 出货与营收表\nThe following table summarizes unit shipments and revenue by region for Q3.\n下表汇总了第三季度各区域的出货量与营收数据，供董事会审阅。\nRegion / 区域 Units Revenue (USD) YoY\nNorth America 12,480 4,320,000 +14%\nGreater China 9,210 2,870,000 +31%\nEMEA 7,640 2,150,000 +9%\nAPAC (ex-CN) 5,330 1,480,000 +22%\nLATAM 2,105 610,000 +6%\n\nRisks & Mitigations / 风险与应对\nSupply-chain volatility remains the primary risk. We diversified vendors for metal fabrication and introduced dual-source logistics contracts in Shanghai and Rotterdam.\n供应链波动仍是主要风险。我们已对金属加工环节实施多供应商策略，并在上海与鹿特丹签署了双源物流合同。\nSecondary risks include FX exposure on USDdenominated contracts and delayed certification for the EU market.\n\nPartner Enablement / 伙伴赋能\nOffline AI document pipelines remain the preferred path for partners who cannot upload sensitive files to public cloud services.\n对于无法将敏感文件上传公有云的合作伙伴，离线 AI 文档流水线仍然是首选路径，本季度启用率提升了二十一个百分点。\nPlaybooks were shipped in Markdown so that field engineers can pack them with docpack before every customer workshop.\n\nOutlook / 展望\nLooking ahead, management expects continued double-digit growth if the offline packaging workflow stays the default for regulated industries.\n展望未来，若离线打包工作流继续成为受监管行业的默认路径，管理层预计将保持两位数增长，并在下一财年扩大 CLI 与 MCP 覆盖面。\nAction items: finalize Q4 SKU pricing, ship partner playbooks, and publish the opensource CLI release notes before the board review.",
+  "raw_tokens": 1213,
+  "clean_tokens": 775,
+  "page_count": 6,
+  "warnings": [],
+  "tokens_saved": 438,
+  "reduction_pct": 36.11
+}

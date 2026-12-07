@@ -1,0 +1,64 @@
+"""Tests for Click CLI commands and zero-dependency MCP stdio handlers."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from click.testing import CliRunner
+
+from docpack.cli import main
+from docpack.mcp_server import handle_jsonrpc_message
+
+
+def test_cli_convert_and_pack_json(sample_docs_dir: Path, tmp_path: Path) -> None:
+    runner = CliRunner()
+
+    res_convert = runner.invoke(main, ["convert", str(sample_docs_dir / "brief.docx"), "--json"])
+    assert res_convert.exit_code == 0
+    data = json.loads(res_convert.output)
+    assert data["file_type"] == "docx"
+    assert "Project Alpha Brief" in data["markdown"]
+
+    out_dir = tmp_path / "packed_out"
+    res_pack = runner.invoke(
+        main,
+        ["pack", str(sample_docs_dir), "--max-tokens", "60", "-o", str(out_dir), "--json"],
+    )
+    assert res_pack.exit_code == 0
+    pack_data = json.loads(res_pack.output)
+    assert pack_data["file_count"] == 6
+    assert pack_data["chunk_count"] >= 2
+    assert (out_dir / "chunk_001.md").exists()
+
+    res_inspect = runner.invoke(main, ["inspect", str(sample_docs_dir), "--json"])
+    assert res_inspect.exit_code == 0
+    inspect_data = json.loads(res_inspect.output)
+    assert inspect_data["file_count"] == 6
+
+
+def test_mcp_protocol_lifecycle(sample_docs_dir: Path) -> None:
+    init_resp = handle_jsonrpc_message({"jsonrpc": "2.0", "id": 1, "method": "initialize"})
+    assert init_resp is not None
+    assert init_resp["result"]["serverInfo"]["name"] == "docpack"
+
+    list_resp = handle_jsonrpc_message({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
+    assert list_resp is not None
+    tool_names = {t["name"] for t in list_resp["result"]["tools"]}
+    assert {"convert_file", "pack_directory", "estimate_tokens"} == tool_names
+
+    call_resp = handle_jsonrpc_message(
+        {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {
+                "name": "convert_file",
+                "arguments": {"path": str(sample_docs_dir / "brief.docx")},
+            },
+        }
+    )
+    assert call_resp is not None
+    assert call_resp["result"]["isError"] is False
+    payload = json.loads(call_resp["result"]["content"][0]["text"])
+    assert "Project Alpha Brief" in payload["markdown"]

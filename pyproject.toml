@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docpack-ai"
+version = "0.1.0"
+description = "Lightweight, 100% offline document cleaner and packer for LLMs, RAG, and Obsidian. Zero PyTorch. CLI + Web UI + MCP Server."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    {name = "sxkhbn-ship-it", email = "sxkhbn@gmail.com"}
+]
+keywords = [
+    "markdown",
+    "pdf",
+    "docx",
+    "llm",
+    "rag",
+    "mcp",
+    "ai-agent",
+    "document-converter",
+    "token-optimizer",
+    "obsidian",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Text Processing :: Markup :: Markdown",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "click>=8.1.0",
+    "pypdf>=4.0.0",
+    "pdfplumber>=0.10.0",
+    "python-docx>=1.1.0",
+    "openpyxl>=3.1.0",
+    "python-pptx>=0.6.23",
+    "beautifulsoup4>=4.12.0",
+]
+
+[project.optional-dependencies]
+web = [
+    "fastapi>=0.92.0",
+    "uvicorn>=0.17.6",
+    "python-multipart>=0.0.6",
+]
+tiktoken = [
+    "tiktoken>=0.6.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "httpx>=0.24.0",
+    "ruff>=0.4.0",
+    "pyinstaller>=6.0.0",
+]
+all = [
+    "docpack-ai[web,tiktoken]",
+]
+
+[project.scripts]
+docpack = "docpack.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/sxkhbn-ship-it/docpack"
+Repository = "https://github.com/sxkhbn-ship-it/docpack"
+Issues = "https://github.com/sxkhbn-ship-it/docpack/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

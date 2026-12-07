@@ -1,0 +1,26 @@
+# docpack
+
+> Lightweight, 100% offline local document cleaner and packer for LLMs, RAG pipelines, and Obsidian. Converts PDF, DOCX, XLSX, PPTX, HTML, CSV, and folders into clean, token-optimized Markdown, JSON, or XML. Zero PyTorch/CUDA dependencies. Ships with CLI, local drag-and-drop Web UI, and a zero-dependency stdio MCP Server.
+
+## Quick Install & Run
+- Install: `pip install docpack-ai` (or `pip install "docpack-ai[web]"` for local Web UI)
+- Ephemeral run: `uvx docpack-ai convert report.pdf`
+- Pack directory: `docpack pack ./docs --format markdown --max-tokens 32000 --output ./packed`
+- JSON output for agents: `docpack convert report.pdf --json`
+- Start MCP Server (stdio): `docpack mcp`
+- Start local drag-and-drop UI: `docpack ui --port 8765`
+
+## Core Capabilities
+- **Multi-format parsing**: `.pdf`, `.docx`, `.xlsx`, `.pptx`, `.html`, `.csv`, `.tsv`, `.md`, `.txt`
+- **Smart cleaning**: Strips repeated PDF headers/footers & page numbers, heals CJK and English mid-sentence line breaks, normalizes Markdown tables, removes invisible noise characters, and reports token savings.
+- **Token budgeting**: Fast offline CJK + English token estimation (uses `tiktoken` if installed) with automatic semantic chunking by `--max-tokens`.
+- **AI Agent ready**: Deterministic `--json` CLI output and built-in JSON-RPC 2.0 MCP stdio server (`convert_file`, `pack_directory`, `estimate_tokens`).
+
+## Key Source Files
+- `src/docpack/parsers.py`: Format parsers for PDF, DOCX, XLSX, PPTX, HTML, CSV, and text.
+- `src/docpack/cleaner.py`: Repeated header/footer detection and CJK/English line-break repair.
+- `src/docpack/tokenizer.py`: Token estimator and token-budget semantic chunker.
+- `src/docpack/packer.py`: Single-file and recursive directory packing to Markdown, JSON, and XML.
+- `src/docpack/cli.py`: Click CLI commands (`convert`, `pack`, `inspect`, `ui`, `mcp`).
+- `src/docpack/mcp_server.py`: Zero-dependency stdio MCP server for Claude Desktop, Cursor, Claude Code, and Gemini CLI.
+- `src/docpack/web.py`: Single-file embedded FastAPI drag-and-drop local UI.
