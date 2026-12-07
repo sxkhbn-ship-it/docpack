@@ -6,6 +6,8 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [llms.txt](llms.txt)
 
+[![sxkhbn-ship-it/docpack MCP server](https://glama.ai/mcp/servers/sxkhbn-ship-it/docpack/badges/score.svg)](https://glama.ai/mcp/servers/sxkhbn-ship-it/docpack)
+
 
 <p align="center">
   <img src="assets/before-after.png" alt="docpack before/after dirty PDF cleaning" width="100%" />
