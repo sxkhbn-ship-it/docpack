@@ -6,7 +6,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [llms.txt](llms.txt)
 
-[![sxkhbn-ship-it/docpack MCP server](https://glama.ai/mcp/servers/sxkhbn-ship-it/docpack/badges/score.svg)](https://glama.ai/mcp/servers/sxkhbn-ship-it/docpack)
+[![sxkhbn-ship-it/docpack MCP server](https://glama.ai/mcp/servers/sxkhbn-ship-it/docpack/badges/score.svg)](https://glama.ai/mcp/servers/sxkhbn-ship-it/docpack) [![docpack MCP on mcprush](https://mcprush.com/badge/sxkhbn-ship-it-docpack-mcp/score.svg)](https://mcprush.com/to/sxkhbn-ship-it-docpack-mcp?ref=badge)
 
 
 <p align="center">
