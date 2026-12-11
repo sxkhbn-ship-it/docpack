@@ -6,7 +6,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [llms.txt](llms.txt)
 
-[![sxkhbn-ship-it/docpack MCP server](https://glama.ai/mcp/servers/sxkhbn-ship-it/docpack/badges/score.svg)](https://glama.ai/mcp/servers/sxkhbn-ship-it/docpack) [![docpack MCP on mcprush](https://mcprush.com/badge/sxkhbn-ship-it-docpack-mcp/score.svg)](https://mcprush.com/to/sxkhbn-ship-it-docpack-mcp?ref=badge)
+[![sxkhbn-ship-it/docpack MCP server](https://glama.ai/mcp/servers/sxkhbn-ship-it/docpack/badges/score.svg)](https://glama.ai/mcp/servers/sxkhbn-ship-it/docpack) [![docpack MCP on mcprush](https://mcprush.com/badge/sxkhbn-ship-it-docpack-mcp/score.svg)](https://mcprush.com/to/sxkhbn-ship-it-docpack-mcp?ref=badge) [![M8ven Score](https://m8ven.ai/badge/mcp/sxkhbn-ship-it-docpack-ymzcy2?v=3bef89e46408699fd61f1e4b7af185ad)](https://m8ven.ai/mcp/sxkhbn-ship-it-docpack-ymzcy2?s=readme)
 
 
 <p align="center">
