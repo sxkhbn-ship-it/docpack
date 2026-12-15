@@ -34,6 +34,13 @@ TOOLS_SPEC: list[dict[str, Any]] = [
             },
             "required": ["path"],
         },
+        "annotations": {
+            "title": "Convert a local document to clean Markdown",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
     },
     {
         "name": "pack_directory",
@@ -58,6 +65,13 @@ TOOLS_SPEC: list[dict[str, Any]] = [
             },
             "required": ["directory"],
         },
+        "annotations": {
+            "title": "Pack a local directory into Markdown, JSON, or XML",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
     },
     {
         "name": "estimate_tokens",
@@ -68,6 +82,13 @@ TOOLS_SPEC: list[dict[str, Any]] = [
                 "text": {"type": "string", "description": "Input text to count tokens for."},
             },
             "required": ["text"],
+        },
+        "annotations": {
+            "title": "Estimate token count of text",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
         },
     },
 ]
