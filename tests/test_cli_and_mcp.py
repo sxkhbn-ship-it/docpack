@@ -46,6 +46,12 @@ def test_mcp_protocol_lifecycle(sample_docs_dir: Path) -> None:
     assert list_resp is not None
     tool_names = {t["name"] for t in list_resp["result"]["tools"]}
     assert {"convert_file", "pack_directory", "estimate_tokens"} == tool_names
+    for tool in list_resp["result"]["tools"]:
+        annotations = tool["annotations"]
+        assert annotations["readOnlyHint"] is True
+        assert annotations["destructiveHint"] is False
+        assert annotations["idempotentHint"] is True
+        assert annotations["openWorldHint"] is False
 
     call_resp = handle_jsonrpc_message(
         {
