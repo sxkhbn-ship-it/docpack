@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "docpack-ai"
-version = "0.1.0"
+version = "0.1.1"
 description = "Lightweight, 100% offline document cleaner and packer for LLMs, RAG, and Obsidian. Zero PyTorch. CLI + Web UI + MCP Server."
 readme = "README.md"
 license = "MIT"
