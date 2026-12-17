@@ -6,7 +6,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [llms.txt](llms.txt)
 
-[![sxkhbn-ship-it/docpack MCP server](https://glama.ai/mcp/servers/sxkhbn-ship-it/docpack/badges/score.svg)](https://glama.ai/mcp/servers/sxkhbn-ship-it/docpack) [![docpack MCP on mcprush](https://mcprush.com/badge/sxkhbn-ship-it-docpack-mcp/score.svg)](https://mcprush.com/to/sxkhbn-ship-it-docpack-mcp?ref=badge) [![M8ven Score](https://m8ven.ai/badge/mcp/sxkhbn-ship-it-docpack-ymzcy2?v=3bef89e46408699fd61f1e4b7af185ad)](https://m8ven.ai/mcp/sxkhbn-ship-it-docpack-ymzcy2?s=readme) [![docpack — listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/io-github-sxkhbn-ship-it-docpack?utm_source=badge)
+[![sxkhbn-ship-it/docpack MCP server](https://glama.ai/mcp/servers/sxkhbn-ship-it/docpack/badges/score.svg)](https://glama.ai/mcp/servers/sxkhbn-ship-it/docpack) [![docpack MCP on mcprush](https://mcprush.com/badge/sxkhbn-ship-it-docpack-mcp/score.svg)](https://mcprush.com/to/sxkhbn-ship-it-docpack-mcp?ref=badge) [![M8ven Score](https://m8ven.ai/badge/mcp/sxkhbn-ship-it-docpack-ymzcy2?v=3bef89e46408699fd61f1e4b7af185ad)](https://m8ven.ai/mcp/sxkhbn-ship-it-docpack-ymzcy2?s=readme) <a href="https://serverdex.io/server/io-github-sxkhbn-ship-it-docpack?utm_source=report-badge"><img src="https://serverdex.io/server/io-github-sxkhbn-ship-it-docpack/report-badge.svg" alt="docpack — Serverdex Report Card A" height="22"></a>
 
 
 <p align="center">
@@ -88,6 +88,8 @@ docpack ui --port 8765
 ### 4. Use as an MCP Server (Claude Desktop / Cursor / Claude Code / Gemini CLI)
 
 Add `docpack` to your MCP client configuration (zero extra dependencies required):
+
+[![Add to Cursor](https://serverdex.io/brand/install-cursor.svg)](https://serverdex.io/install/cursor/io-github-sxkhbn-ship-it-docpack) [![Add to VS Code](https://serverdex.io/brand/install-vscode.svg)](https://serverdex.io/install/vscode/io-github-sxkhbn-ship-it-docpack) [![Open in Claude Code](https://serverdex.io/brand/install-claude-code.svg)](https://serverdex.io/install/claude-code/io-github-sxkhbn-ship-it-docpack)
 
 ```json
 {
