@@ -102,6 +102,26 @@ Add `docpack` to your MCP client configuration (zero extra dependencies required
 }
 ```
 
+If you use uv instead, you don't need to install docpack separately. Set `command` to the full path to `uvx` if your desktop client can't find it on PATH:
+
+```json
+{
+  "mcpServers": {
+    "docpack": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "docpack-ai",
+        "docpack",
+        "mcp"
+      ]
+    }
+  }
+}
+```
+
+The PyPI package is named `docpack-ai`, but its executable is `docpack`. The first launch may download the package; document processing stays local.
+
 Exposed MCP tools:
 - `convert_file`: Convert and clean any supported local file into Markdown + token stats.
 - `pack_directory`: Recursively pack a local folder into Markdown, JSON, or XML with optional `max_tokens` chunking.

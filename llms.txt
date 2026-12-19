@@ -4,10 +4,10 @@
 
 ## Quick Install & Run
 - Install: `pip install docpack-ai` (or `pip install "docpack-ai[web]"` for local Web UI)
-- Ephemeral run: `uvx docpack-ai convert report.pdf`
+- Ephemeral run: `uvx --from docpack-ai docpack convert report.pdf`
 - Pack directory: `docpack pack ./docs --format markdown --max-tokens 32000 --output ./packed`
 - JSON output for agents: `docpack convert report.pdf --json`
-- Start MCP Server (stdio): `docpack mcp`
+- Start MCP Server (stdio): `docpack mcp` (or `uvx --from docpack-ai docpack mcp`)
 - Start local drag-and-drop UI: `docpack ui --port 8765`
 
 ## Core Capabilities
