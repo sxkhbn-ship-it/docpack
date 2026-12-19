@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 from click.testing import CliRunner
@@ -68,3 +70,30 @@ def test_mcp_protocol_lifecycle(sample_docs_dir: Path) -> None:
     assert call_resp["result"]["isError"] is False
     payload = json.loads(call_resp["result"]["content"][0]["text"])
     assert "Project Alpha Brief" in payload["markdown"]
+
+
+def test_mcp_cli_stdout_only_contains_jsonrpc() -> None:
+    messages = [
+        {"jsonrpc": "2.0", "id": 1, "method": "initialize"},
+        {"jsonrpc": "2.0", "method": "notifications/initialized"},
+        {"jsonrpc": "2.0", "id": 2, "method": "tools/list"},
+    ]
+    command_input = "".join(json.dumps(message) + "\n" for message in messages)
+    result = subprocess.run(
+        [sys.executable, "-m", "docpack", "mcp"],
+        input=command_input,
+        capture_output=True,
+        check=True,
+        text=True,
+        timeout=15,
+    )
+
+    init, tools = [json.loads(line) for line in result.stdout.splitlines()]
+    assert init["id"] == 1
+    assert init["result"]["serverInfo"]["name"] == "docpack"
+    assert tools["id"] == 2
+    assert {tool["name"] for tool in tools["result"]["tools"]} == {
+        "convert_file",
+        "estimate_tokens",
+        "pack_directory",
+    }

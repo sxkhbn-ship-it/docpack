@@ -81,6 +81,26 @@ docpack ui --port 8765
 }
 ```
 
+如果已安装 uv，也可以让 MCP 客户端用 `uvx` 启动，无需单独安装 docpack。若桌面客户端找不到 `uvx`，请在 `command` 中填入它的绝对路径：
+
+```json
+{
+  "mcpServers": {
+    "docpack": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "docpack-ai",
+        "docpack",
+        "mcp"
+      ]
+    }
+  }
+}
+```
+
+PyPI 包名是 `docpack-ai`，可执行命令是 `docpack`。首次启动可能需要下载软件包，文档处理仍在本地进行。
+
 ## 开源协议
 
 MIT License
