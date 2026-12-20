@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sxkhbn-ship-it/docpack",
+  "description": "Offline local document cleaner/packer for LLMs & RAG: PDF/Office → Markdown + MCP.",
+  "title": "docpack",
+  "repository": {
+    "url": "https://github.com/sxkhbn-ship-it/docpack",
+    "source": "github"
+  },
+  "version": "0.1.2",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "docpack-ai",
+      "version": "0.1.2",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
