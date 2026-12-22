@@ -6,7 +6,7 @@ from .packer import convert_file, pack_directory, pack_paths
 from .parsers import SUPPORTED_EXTENSIONS
 from .tokenizer import chunk_markdown, estimate_tokens
 
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 
 __all__ = [
     "SUPPORTED_EXTENSIONS",

@@ -110,6 +110,10 @@ def pack(
             f"Packed {len(result.documents)} files into {len(result.chunks)} chunk(s) at {output} "
             f"({result.total_clean_tokens} tokens, saved {result.total_tokens_saved} / {result.reduction_pct}%)."
         )
+    elif len(result.chunks) > 1:
+        raise click.ClickException(
+            "Packing produced multiple chunks. Use -o <directory> or --json to keep all chunks."
+        )
     elif result.chunks:
         click.echo(result.chunks[0].content)
     else:

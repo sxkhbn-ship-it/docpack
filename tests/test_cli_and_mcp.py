@@ -97,3 +97,33 @@ def test_mcp_cli_stdout_only_contains_jsonrpc() -> None:
         "estimate_tokens",
         "pack_directory",
     }
+
+
+def test_cli_pack_refuses_partial_stdout(tmp_path: Path) -> None:
+    source = tmp_path / "input.txt"
+    source.write_text("alpha " * 200 + "END_SENTINEL", encoding="utf-8")
+    args = ["pack", str(source), "--no-clean"]
+    split_args = [*args, "--max-tokens", "40"]
+    runner = CliRunner()
+
+    rejected = runner.invoke(main, split_args)
+    assert rejected.exit_code != 0
+    assert rejected.stdout == ""
+    assert "-o <directory>" in rejected.stderr
+    assert "--json" in rejected.stderr
+
+    unsplit = runner.invoke(main, args)
+    assert unsplit.exit_code == 0
+    assert "END_SENTINEL" in unsplit.stdout
+
+    as_json = runner.invoke(main, [*split_args, "--json"])
+    assert as_json.exit_code == 0
+    assert json.loads(as_json.stdout)["chunk_count"] > 1
+    assert "END_SENTINEL" in as_json.stdout
+
+    output_dir = tmp_path / "chunks"
+    on_disk = runner.invoke(main, [*split_args, "-o", str(output_dir)])
+    assert on_disk.exit_code == 0
+    chunks = sorted(output_dir.glob("chunk_*.md"))
+    assert len(chunks) > 1
+    assert "END_SENTINEL" in chunks[-1].read_text(encoding="utf-8")
