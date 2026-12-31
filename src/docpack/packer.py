@@ -145,6 +145,23 @@ def _build_chunks(documents: list[DocumentResult], opts: PackOptions) -> list[Ch
     cur_tokens = 0
 
     for rel_path, block in rendered_pairs:
+        if fmt == "xml":
+            # Never split serialized tags. Count the exact escaped and wrapped candidate.
+            body = "\n\n".join([*cur_blocks, block])
+            tokens = estimate_tokens(f"<documents>\n{body}\n</documents>")
+            if cur_blocks and tokens > opts.max_tokens:
+                raw_chunks.append((cur_files, "\n\n".join(cur_blocks)))
+                cur_files, cur_blocks = [], []
+                tokens = estimate_tokens(f"<documents>\n{block}\n</documents>")
+            if tokens > opts.max_tokens:
+                raise ValueError(
+                    f"XML document {rel_path} needs {tokens} estimated tokens including the wrapper. "
+                    "Increase or omit --max-tokens to keep the document intact."
+                )
+            cur_files.append(rel_path)
+            cur_blocks.append(block)
+            continue
+
         block_tokens = estimate_tokens(block)
         if block_tokens > opts.max_tokens:
             if cur_blocks:
